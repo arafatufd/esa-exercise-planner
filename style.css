@@ -12,7 +12,7 @@
   --shadow:0 12px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-family:'Outfit',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.45}
 h1,h2,h3,p{margin:0}
 button,input{font:inherit;color:inherit}
@@ -21,11 +21,11 @@ button{cursor:pointer;border:0;background:none}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Top bar / sidebar */
-.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;flex:none;height:calc(64px + min(env(safe-area-inset-top),48px));min-height:0;max-height:calc(64px + min(env(safe-area-inset-top),48px));overflow:hidden;padding:min(env(safe-area-inset-top),48px) 20px 0;line-height:1;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;font-weight:700;font-size:17px;letter-spacing:-.01em}
-.brand>span:last-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.brand>span:last-child{line-height:1.25;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .logo{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--blue-d),var(--gold))}
-.tht{flex:none;display:flex;align-items:center;gap:10px;width:40px;height:40px;justify-content:center;border-radius:14px;background:var(--surface);color:var(--blue-d);box-shadow:var(--shadow);transition:transform .2s var(--ease)}
+.tht{flex:none;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:40px;height:40px;min-height:0;justify-content:center;border-radius:14px;background:var(--surface);color:var(--blue-d);box-shadow:var(--shadow);transition:transform .2s var(--ease)}
 .tht:active{transform:scale(.92)}
 .tht-label{display:none}
 .i-sun{display:none}
@@ -102,7 +102,8 @@ main{max-width:720px;margin:0 auto;padding:6px 20px calc(120px + env(safe-area-i
 /* Tablet / laptop: editor panel mode */
 @media (min-width:860px){
   .app{display:grid;grid-template-columns:260px 1fr}
-  .top{position:sticky;top:0;height:100vh;flex-direction:column;align-items:stretch;justify-content:space-between;gap:10px;padding:28px 20px;background:var(--surface);border-right:1px solid var(--line);backdrop-filter:none}
+  .top{position:sticky;top:0;height:100vh;max-height:100vh;overflow:visible;flex-direction:column;align-items:stretch;justify-content:space-between;gap:10px;padding:28px 20px;background:var(--surface);border-right:1px solid var(--line);backdrop-filter:none}
+  .brand{flex:none;align-self:flex-start}   /* sidebar: logo + nama tetap di atas-kiri, tidak ikut meregang */
   .tht{width:auto;justify-content:flex-start;padding:0 14px;box-shadow:none;background:var(--surface2)}
   .tht-label{display:inline;font-size:14px;font-weight:600}
   .nav{left:20px;top:104px;bottom:auto;transform:none;width:220px;flex-direction:column;padding:0;background:none;box-shadow:none;backdrop-filter:none}
@@ -353,7 +354,7 @@ option{background:var(--surface);color:var(--text)}
 /* ===== v5.0.0 ===== */
 /* Header: chip status sinkronisasi + tema */
 .top-r{display:flex;flex:none;align-items:center;gap:8px}
-.chip{display:inline-flex;flex:none;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--text);max-width:46vw}
+.chip{display:inline-flex;flex:none;align-items:center;gap:7px;height:40px;min-height:0;line-height:1;box-sizing:border-box;padding:0 14px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--text);max-width:46vw}
 .chip[hidden]{display:none}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
 .chip-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

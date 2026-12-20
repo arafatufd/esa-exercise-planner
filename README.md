@@ -1,6 +1,6 @@
 # ESA Exercise Planner
 
-![Version](https://img.shields.io/badge/version-6.1.0-4F7FBF) ![Stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JavaScript-E3B552) ![Backend](https://img.shields.io/badge/backend-Firebase%20Realtime%20Database-orange)
+![Version](https://img.shields.io/badge/version-6.5.0-4F7FBF) ![Stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JavaScript-E3B552) ![Backend](https://img.shields.io/badge/backend-Firebase%20Realtime%20Database-orange)
 
 A lightweight workout planner: build exercise groups, schedule training days, run per-exercise timers and track weekly progress. Accounts are stored in Firebase Realtime Database, so your plan follows you across devices and still works offline.
 
@@ -88,6 +88,7 @@ Icons and the Open Graph image live in `img/`. In `index.html`, replace every `G
 
 ## Changelog
 
+- **6.5.0:** sidebar logo alignment fixed on tablet/desktop, mobile top navbar height locked.
 - **6.1.0:** demo mode, spaces allowed in display name, lowercase-only usernames, consistent navbar height, centered User ID, new splash screen, favicons and Open Graph image.
 - **5.0.0:** Firebase Realtime Database accounts, per-account data, AutoSync and manual sync, Recovery Backup, account deletion.
 - **4.0.0:** local-only planner with groups, training days, timers and weekly progress.

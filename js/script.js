@@ -265,14 +265,10 @@ import { isFirebaseConfigured } from './firebase-config.js';
   };
 
   /* ---------- Perkenalan & catatan update ---------- */
-  const VER = '6.1.0';
+  const VER = '6.5.0';
   const LOG = [
-    ['Mode demo', 'Belum punya akun? Lihat contoh kelompok dan hari latihan lebih dulu. Untuk menambah atau mengubah data, masuk dulu.'],
-    ['Nama tampilan boleh spasi', 'Contoh: "Arafat UFD". Username tetap tanpa spasi.'],
-    ['Username huruf kecil', 'Username memakai huruf kecil saja. Huruf kapital langsung diberi tahu saat mengetik.'],
-    ['Tampilan lebih rapi', 'Tinggi navbar konsisten di semua browser, User ID rata tengah, jarak di Pengaturan akun diperbaiki.'],
-    ['Layar pemuatan baru', 'Animasi pembuka yang lebih halus, ikut tema terang atau gelap.'],
-    ['Ikon dan pratinjau tautan', 'Disiapkan di folder img/ untuk favicon dan gambar saat tautan dibagikan.'],
+    ['Sidebar desktop dan tablet', 'Logo dan nama aplikasi kembali rata atas-kiri, tidak lagi di tengah sidebar.'],
+    ['Navbar mobile konsisten', 'Tinggi navbar atas dikunci agar tidak membesar di browser tertentu.'],
   ];
   const SLIDES = [
     { ic: 'dumb', c: 'var(--blue)', t: 'Selamat datang di ESA Exercise Planner', d: 'Susun, jalankan, dan pantau latihan harianmu dalam satu aplikasi yang ringan dan rapi.' },
