@@ -1,0 +1,61 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "usernameIndex": {
+      "$name": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$name.matches(/^[a-z0-9_-]{3,20}$/) && newData.isString() && newData.val().matches(/^[A-Z]{2}[0-9]{8}[A-Z]$/)"
+      }
+    },
+
+    "userIdIndex": {
+      "$uid": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$uid.matches(/^[A-Z]{2}[0-9]{8}[A-Z]$/) && newData.val() === true"
+      }
+    },
+
+    "users": {
+      "$uid": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$uid.matches(/^[A-Z]{2}[0-9]{8}[A-Z]$/) && newData.hasChildren(['credentials', 'profile', 'settings'])",
+
+        "credentials": {
+          "passwordHash": { ".validate": "newData.isString()" },
+          "passwordSalt": { ".validate": "newData.isString()" },
+          "hashVersion": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        },
+        "profile": {
+          "username": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_-]{3,20}$/)" },
+          "displayName": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24 && newData.val().matches(/^[A-Za-z0-9_-]+( [A-Za-z0-9_-]+)*$/)" },
+          "initials": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)" },
+          "avatarColor": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}$/)" },
+          "completionWeek": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        },
+        "settings": {
+          "allowUserIdLogin": { ".validate": "newData.isBoolean()" },
+          "autoSync": { ".validate": "newData.isBoolean()" },
+          "$other": { ".validate": false }
+        },
+        "appData": {
+          "schemaVersion": { ".validate": "newData.isNumber()" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "groups": { ".validate": true },
+          "days": { ".validate": true },
+          "done": { ".validate": true },
+          "$other": { ".validate": false }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

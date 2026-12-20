@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F8FD">
+<title>ESA Exercise Planner</title>
+<script>
+/* Terapkan tema sebelum render pertama agar layar pemuatan tidak berkedip terang/gelap. */
+try{var t=localStorage.getItem('esa-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0E1626':'#F4F8FD'}catch(e){}
+</script>
+<meta name="description" content="ESA Exercise Planner: susun kelompok latihan, atur hari latihan, jalankan timer, dan pantau progres mingguan. Tersinkron lewat akun cloud.">
+
+<!-- Ikon & gambar berbagi. File gambarnya belum dibuat; spesifikasi ada di img/README.md.
+     Letakkan file dengan nama persis seperti di bawah ke folder img/, lalu tag ini otomatis aktif. -->
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="img/site.webmanifest">
+<meta name="application-name" content="ESA Exercise Planner">
+<meta name="apple-mobile-web-app-title" content="ESA Planner">
+
+<!-- Open Graph / Twitter. og:image dan og:url WAJIB URL absolut (scraper WhatsApp/Facebook/X tidak membaca path relatif).
+     Ganti SEMUA "GANTI-URL-SITUS" dengan alamat situs, mis. https://username.github.io/nama-repo -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ESA Exercise Planner">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="ESA Exercise Planner">
+<meta property="og:description" content="Susun kelompok latihan, atur hari latihan, jalankan timer, dan pantau progres mingguan.">
+<meta property="og:url" content="GANTI-URL-SITUS/">
+<meta property="og:image" content="GANTI-URL-SITUS/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ESA Exercise Planner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ESA Exercise Planner">
+<meta name="twitter:description" content="Susun kelompok latihan, atur hari latihan, jalankan timer, dan pantau progres mingguan.">
+<meta name="twitter:image" content="GANTI-URL-SITUS/img/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-dumb" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 5v4h4M4 13a8 8 0 0 0 14 4l2-2M20 19v-4h-4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol></defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo"><svg class="ic"><use href="#i-dumb"/></svg></span>
+      <span>ESA Exercise Planner</span>
+    </div>
+    <div class="top-r">
+      <button class="chip" id="chip" type="button" data-act="sync" hidden aria-label="Status sinkronisasi"><i></i><span class="chip-t"></span></button>
+      <button class="tht" id="tht" type="button" aria-label="Ganti tema">
+        <svg class="ic i-moon"><use href="#i-moon"/></svg>
+        <svg class="ic i-sun"><use href="#i-sun"/></svg>
+        <span class="tht-label">Ganti tema</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="warn" aria-live="polite"></div>
+    <section class="page on" id="home"></section>
+    <section class="page" id="exercises"></section>
+    <!-- PROFILE -->
+    <section class="page" id="profile"></section>
+  <section class="page" id="group"></section>
+    <section class="page" id="ea"></section>
+    <section class="page" id="ds"></section>
+    <section class="page" id="de"></section>
+  </main>
+
+  <nav class="nav" aria-label="Navigasi utama">
+    <button type="button" data-p="home" class="on"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+    <button type="button" data-p="exercises"><svg class="ic"><use href="#i-dumb"/></svg><span>Exercises</span></button>
+    <button type="button" data-p="profile"><svg class="ic"><use href="#i-user"/></svg><span>Profile</span></button>
+  </nav>
+</div>
+
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <div class="boot-in">
+    <span class="boot-logo"><i></i><span class="logo"><svg class="ic"><use href="#i-dumb"/></svg></span></span>
+    <h1>ESA Exercise Planner</h1>
+    <p class="boot-tag">Susun. Latih. Pantau.</p>
+    <span class="boot-bar" aria-hidden="true"><i></i></span>
+    <small class="boot-st" id="boot-st">Menyiapkan aplikasi...</small>
+  </div>
+  <span class="boot-v" id="boot-v"></span>
+</div>
+
+<dialog id="dlg"><div class="dbox"><h2 id="g-h">Kelompok latihan baru</h2>
+  <label>Nama<input id="g-name" maxlength="40" placeholder="Contoh: Push Day"></label>
+  <label>Deskripsi<textarea id="g-desc" rows="3" maxlength="160" placeholder="Tulis ringkasan singkat"></textarea></label>
+  <p class="err" id="gerr"></p>
+  <div class="dacts"><button class="btn-ghost" data-act="gcancel">Batal</button><button class="btn-blue" data-act="gsave">Simpan</button></div></div></dialog>
+<dialog id="cf"><div class="dbox"><h2 id="cf-t"></h2><p class="cfm" id="cf-m"></p><div class="dacts"><button class="btn-ghost" data-act="cfno">Batal</button><button class="btn-danger" id="cf-y" data-act="cfyes">Ya, lanjut</button></div></div></dialog>
+<dialog id="mn"><div class="dbox"><h2 id="mn-t"></h2><button class="mbtn" data-act="mnedit">Edit hari latihan</button><button class="mbtn danger" data-act="mndel">Hapus hari latihan</button><button class="btn-ghost" data-act="cfno" data-d="mn">Batal</button></div></dialog>
+<div class="pop" id="pop" role="status"><span id="pop-t"></span><button data-act="popx">Close</button></div>
+<dialog id="intro"><div class="ibox"><button class="skip" data-act="introx">Lewati</button><div class="slides" id="slides"></div><div class="dots" id="dots"></div><button class="btn-gold" id="inext" data-act="inext">Lanjut</button></div></dialog>
+<dialog id="upd"><div class="ubox"><div class="uhead"><span class="logo"><svg class="ic"><use href="#i-dumb"/></svg></span><div><h2>Apa yang baru</h2><small id="upd-v"></small></div></div><ul id="upd-l"></ul><button class="btn-gold" data-act="updx">Mengerti</button></div></dialog>
+<dialog id="ep"><div class="dbox"><h2>Edit profil</h2><span class="avatar sm" id="ep-av"></span>
+  <label>Username (untuk login)<input id="ep-u" class="nm-in" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nama pengguna"></label>
+  <label>Dua huruf<input id="ep-i" maxlength="2" autocomplete="off" placeholder="AB"></label>
+  <label>Nama yang ditampilkan<input id="ep-n" class="dn-in" maxlength="24" autocomplete="off" placeholder="Nama tampilan"></label>
+  <p class="lbl2">Warna latar</p><div class="swatches" id="ep-c"></div><p class="err" id="ep-e"></p>
+  <div class="dacts"><button class="btn-ghost" id="ep-x" data-act="cfno" data-d="ep">Batal</button><button class="btn-blue" id="ep-s" data-act="eps">Simpan</button></div></div></dialog>
+<dialog id="sy"><div class="dbox"><h2>Sinkronisasi</h2><div id="sy-b"></div><button class="btn-ghost" data-act="cfno" data-d="sy">Tutup</button></div></dialog>
+<dialog id="st"><div class="dbox"><h2>Pengaturan akun</h2><div id="st-b"></div><button class="btn-ghost" data-act="cfno" data-d="st">Tutup</button></div></dialog>
+<dialog id="da"><div class="dbox"><h2>Hapus akun permanen?</h2><p class="cfm">Akun akan dihapus dari cloud beserta profil dan pengaturannya. Data latihan, Recovery Backup, dan catatan sinkronisasi di perangkat ini juga dihapus. Tidak bisa dikembalikan. Ketik kode di bawah untuk melanjutkan.</p><div class="code" id="da-c"></div><input id="da-i" inputmode="numeric" maxlength="3" placeholder="Masukkan 3 digit" autocomplete="off"><p class="err" id="da-e"></p>
+  <div class="dacts"><button class="btn-ghost" id="da-x" data-act="cfno" data-d="da">Batal</button><button class="btn-danger" id="da-y" data-act="dayes">Hapus akun</button></div></div></dialog>
+<div class="toast" id="toast" role="status">Fitur ini segera hadir</div>
+<script type="module" src="./js/script.js"></script>
+</body>
+</html>
